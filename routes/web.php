@@ -8,6 +8,7 @@ use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\Error\NotFoundController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsletterSubscriberController;
+use App\Http\Controllers\NovaPostController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SearchController;
@@ -48,6 +49,13 @@ Route::prefix('{locale}')
         Route::middleware('auth:customer')->group(function (): void {
             require __DIR__.'/profile.php';
         });
+    });
+
+Route::prefix('np')
+    ->name('np.')
+    ->group(function (): void {
+        Route::get('/cities', [NovaPostController::class, 'cities'])->name('cities');
+        Route::get('/warehouses', [NovaPostController::class, 'warehouses'])->name('warehouses');
     });
 
 Route::post('/newsletter/subscribe', [NewsletterSubscriberController::class, 'store'])->name('newsletter.subscribe');

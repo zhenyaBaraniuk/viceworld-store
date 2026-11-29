@@ -8,6 +8,8 @@ use App\Enums\Order\OrderStatus;
 use App\Enums\Payment\PaymentStatus;
 use App\Models\Cart;
 use App\Models\Customer;
+use App\Models\NpCity;
+use App\Models\NpWarehouse;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Payment;
@@ -56,15 +58,23 @@ class OrderService
 
     protected function buildShippingAddress(array $data): array
     {
-        if ($data['delivery_method'] === DeliveryMethod::COURIER->value) {
-            return [
-                'city' => $data['city'],
-                'street' => $data['street'],
-                'building' => $data['building'],
-                'apartment' => $data['apartment'] ?? null,
-            ];
-        }
+        return match (DeliveryMethod::from($data['delivery_method'])) {
+            DeliveryMethod::NOVA_POST => $this->buildNovaPostAddress($data),
+            DeliveryMethod::PICKUP => ['address' => 'Kyiv, Baseina 12']
+        };
+    }
 
-        return ['address' => 'Kyiv, Baseina 12'];
+    protected function buildNovaPostAddress(array $data): array
+    {
+        $city = NpCity::query()->where('ref', $data['city_ref'])->first();
+        $warehouse = NpWarehouse::query()->where('ref', $data['warehouse_ref'])->first();
+
+        return [
+            'city' => $city->name,
+            'city_ref' => $city->ref,
+            'warehouse' => $warehouse->name,
+            'warehouse_number' => $warehouse->number,
+            'warehouse_ref' => $warehouse->ref,
+        ];
     }
 }

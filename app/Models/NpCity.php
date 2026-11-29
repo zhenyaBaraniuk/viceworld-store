@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class NpCity extends Model
 {
@@ -17,4 +18,9 @@ class NpCity extends Model
     protected $casts = [
         'is_active' => 'boolean',
     ];
+
+    public function warehouses(): HasMany
+    {
+        return $this->hasMany(NpWarehouse::class, 'city_ref', 'ref');
+    }
 }

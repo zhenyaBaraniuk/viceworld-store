@@ -4,6 +4,6 @@ namespace App\Enums\Order;
 
 enum DeliveryMethod: string
 {
-    case COURIER = 'courier';
+    case NOVA_POST = 'nova_post';
     case PICKUP = 'pickup';
 }
