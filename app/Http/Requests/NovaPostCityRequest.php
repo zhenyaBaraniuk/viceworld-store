@@ -14,7 +14,7 @@ class NovaPostCityRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'q' => ['nullable', 'string', 'min:2', 'max:100'],
+            'query' => ['nullable', 'string', 'min:2', 'max:100'],
         ];
     }
 }

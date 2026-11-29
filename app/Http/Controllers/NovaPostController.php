@@ -18,7 +18,7 @@ class NovaPostController extends Controller
     {
         $data = $request->validated();
 
-        $query = trim(Arr::get($data, 'q'));
+        $query = trim(Arr::get($data, 'query'));
 
         $cities = $this->novaPostSearchService->searchCities($query);
 

@@ -1,10 +1,13 @@
 import "../../../css/front/pages/checkout/info.css";
+import Combobox, { type ComboboxItem } from "@/UI/Combobox";
 import FormField from "@/UI/FormField";
 import { useForm } from "@inertiajs/react";
 import { useRoute } from "@/lib/route";
 import clsx from "clsx";
 import type { CheckoutProps } from "@/types";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useState } from "react";
+import axios from "axios";
 
 const PAYMENT_ICONS: Record<string, string> = {
     liqpay: "/images/payment/liqpay.png",
@@ -24,6 +27,18 @@ export default function Info({ payment_methods, customer }: CheckoutProps) {
         apartment: customer?.address?.apartment ?? "",
         payment_method: "monobank",
     });
+
+    const [city, setCity] = useState<ComboboxItem | null>(null);
+    const [cities, setCities] = useState<ComboboxItem[]>([]);
+
+    const searchCities = async (query: string) => {
+        const { data } = await axios.get<{ ref: string; name: string }[]>(
+            route("np.cities"),
+            { params: { query } },
+        );
+
+        setCities(data.map((city) => ({ value: city.ref, label: city.name })));
+    };
 
     const handleSubmit = () => {
         post(route("checkout.store"));
@@ -58,6 +73,15 @@ export default function Info({ payment_methods, customer }: CheckoutProps) {
             </section>
 
             <section>
+                <Combobox
+                    label="Місто"
+                    placeholder="Оберіть місто"
+                    items={cities}
+                    value={city}
+                    onChange={setCity}
+                    onSearch={searchCities}
+                />
+
                 <h2 className="info__title font-headline">
                     {t("checkout.delivery_title")}
                 </h2>
