@@ -11,6 +11,7 @@
     "checkout.city_placeholder": "Kyiv",
     "checkout.contact_info_title": "1. Contact Information",
     "checkout.delivery_courier": "Courier Delivery",
+    "checkout.delivery_nova_post": "Nova Post",
     "checkout.delivery_pickup": "Pickup in Store",
     "checkout.delivery_title": "2. Delivery Method",
     "checkout.email_label": "Email Address",

@@ -21,11 +21,13 @@ class NovaPostSearchService
 
     public function searchWarehouses(string $city, string $query): Collection
     {
+        $isNumeric = ctype_digit($query);
+
         return NpWarehouse::query()
             ->where('city_ref', '=', $city)
-            ->where(fn ($q) => $q
-                ->whereLike('name', "%{$query}%")
-                ->orWhere('number', 'like', "{$query}%")
+            ->when($isNumeric,
+                fn ($q) => $q->whereLike('number', "{$query}%"),
+                fn ($q) => $q->whereLike('name', "%{$query}%"),
             )
             ->whereNotIn('category', [WarehouseCategory::FULFILLMENT, WarehouseCategory::OTHER_OPERATING])
             ->orderBy('number')

@@ -18,7 +18,7 @@ class NovaPostController extends Controller
     {
         $data = $request->validated();
 
-        $query = trim(Arr::get($data, 'query'));
+        $query = trim(Arr::get($data, 'query') ?? '');
 
         $cities = $this->novaPostSearchService->searchCities($query);
 
@@ -29,10 +29,10 @@ class NovaPostController extends Controller
     {
         $data = $request->validated();
 
-        $query = trim(Arr::get($data, 'q'));
-        $city = Arr::get($data, 'city_ref');
+        $query = trim(Arr::get($data, 'query') ?? '');
+        $cityRef = Arr::get($data, 'city_ref');
 
-        $warehouses = $this->novaPostSearchService->searchWarehouses($city, $query);
+        $warehouses = $this->novaPostSearchService->searchWarehouses($cityRef, $query);
 
         return response()->json($warehouses);
     }

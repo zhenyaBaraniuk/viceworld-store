@@ -11,6 +11,7 @@
     "checkout.city_placeholder": "Київ",
     "checkout.contact_info_title": "1. Контактна інформація",
     "checkout.delivery_courier": "Кур'єрська доставка",
+    "checkout.delivery_nova_post": "Нова пошта",
     "checkout.delivery_pickup": "Самовивіз з магазину",
     "checkout.delivery_title": "2. Спосіб доставки",
     "checkout.email_label": "Електронна пошта",

@@ -15,7 +15,7 @@ class NovaPostWarehouseRequest extends FormRequest
     {
         return [
             'city_ref' => ['required', 'string', 'exists:np_cities,ref'],
-            'q' => ['nullable', 'string', 'max:100'],
+            'query' => ['nullable', 'string', 'max:100'],
         ];
     }
 }

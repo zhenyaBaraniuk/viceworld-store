@@ -40,7 +40,7 @@ class ImportWarehouses extends Command
                 'name' => Arr::get($warehouse, 'Description'),
                 'number' => Arr::get($warehouse, 'Number'),
                 'category' => Arr::get($warehouse, 'CategoryOfWarehouse'),
-                'postomat_type' => Arr::get($warehouse, 'PostMachineType'),
+                'postomat_type' => Arr::get($warehouse, 'PostMachineType') ?: null,
                 'status' => Arr::get($warehouse, 'WarehouseStatus'),
             ])
             ->values()
