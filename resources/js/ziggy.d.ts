@@ -257,6 +257,8 @@ declare module 'ziggy-js' {
             "required": true
         }
     ],
+    "np.cities": [],
+    "np.warehouses": [],
     "newsletter.subscribe": [],
     "storage.local": [
         {

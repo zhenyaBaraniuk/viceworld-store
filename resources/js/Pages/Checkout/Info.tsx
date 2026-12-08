@@ -1,10 +1,13 @@
 import "../../../css/front/pages/checkout/info.css";
+import Combobox, { type ComboboxItem } from "@/UI/Combobox";
 import FormField from "@/UI/FormField";
 import { useForm } from "@inertiajs/react";
 import { useRoute } from "@/lib/route";
 import clsx from "clsx";
 import type { CheckoutProps } from "@/types";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useState } from "react";
+import { fetchCities, fetchWarehouses } from "@/lib/novaPost";
 
 const PAYMENT_ICONS: Record<string, string> = {
     liqpay: "/images/payment/liqpay.png",
@@ -17,13 +20,39 @@ export default function Info({ payment_methods, customer }: CheckoutProps) {
     const { data, post, setData, errors, processing } = useForm({
         email: customer?.email ?? "",
         phone: customer?.phone ?? "",
-        delivery_method: "courier",
-        city: customer?.address?.city ?? "",
-        street: customer?.address?.street ?? "",
-        building: customer?.address?.building ?? "",
-        apartment: customer?.address?.apartment ?? "",
+        delivery_method: "nova_post",
+        city_ref: "",
+        warehouse_ref: "",
         payment_method: "monobank",
     });
+
+    const [city, setCity] = useState<ComboboxItem | null>(null);
+    const [cities, setCities] = useState<ComboboxItem[]>([]);
+
+    const [warehouse, setWarehouse] = useState<ComboboxItem | null>(null);
+    const [warehouses, setWarehouses] = useState<ComboboxItem[]>([]);
+
+    const searchCities = async (query: string) => {
+        setCities(await fetchCities(query));
+    };
+
+    const searchWarehouses = async (query: string) => {
+        setWarehouses(await fetchWarehouses(data.city_ref, query));
+    };
+
+    const selectCity = (item: ComboboxItem) => {
+        setCity(item);
+        setData("city_ref", item.value);
+
+        setWarehouse(null);
+        setWarehouses([]);
+        setData("warehouse_ref", "");
+    };
+
+    const selectWarehouse = (item: ComboboxItem) => {
+        setWarehouse(item);
+        setData("warehouse_ref", item.value);
+    };
 
     const handleSubmit = () => {
         post(route("checkout.store"));
@@ -64,10 +93,10 @@ export default function Info({ payment_methods, customer }: CheckoutProps) {
 
                 <div className="info__delivery">
                     <div
-                        onClick={() => setData("delivery_method", "courier")}
+                        onClick={() => setData("delivery_method", "nova_post")}
                         className={clsx(
                             "info__delivery-form bg-white cursor-pointer transition-colors",
-                            data.delivery_method === "courier"
+                            data.delivery_method === "nova_post"
                                 ? "border-2 border-primary-container"
                                 : "border-2 border-transparent hover:border-surface-container-highest",
                         )}
@@ -75,18 +104,18 @@ export default function Info({ payment_methods, customer }: CheckoutProps) {
                         <div>
                             <div className="flex justify-between items-start mb-2">
                                 <span className="font-headline font-bold uppercase tracking-tight text-lg">
-                                    {t("checkout.delivery_courier")}
+                                    {t("checkout.delivery_nova_post")}
                                 </span>
 
                                 <span
                                     className={clsx(
                                         "material-symbols-outlined",
-                                        data.delivery_method === "courier"
+                                        data.delivery_method === "nova_post"
                                             ? "text-primary-container"
                                             : "text-outline",
                                     )}
                                     style={
-                                        data.delivery_method === "courier"
+                                        data.delivery_method === "nova_post"
                                             ? {
                                                   fontVariationSettings:
                                                       "'FILL' 1",
@@ -94,7 +123,7 @@ export default function Info({ payment_methods, customer }: CheckoutProps) {
                                             : undefined
                                     }
                                 >
-                                    {data.delivery_method === "courier"
+                                    {data.delivery_method === "nova_post"
                                         ? "check_circle"
                                         : "radio_button_unchecked"}
                                 </span>
@@ -152,38 +181,28 @@ export default function Info({ payment_methods, customer }: CheckoutProps) {
                     </div>
                 </div>
 
-                {data.delivery_method === "courier" && (
+                {data.delivery_method === "nova_post" && (
                     <div className="info__shipping mt-6">
-                        <FormField
+                        <Combobox
                             label={t("checkout.city_label")}
-                            placeholder={t("checkout.city_placeholder")}
-                            value={data.city}
-                            onChange={(value) => setData("city", value)}
-                            error={errors.city}
+                            placeholder="Оберіть місто"
+                            items={cities}
+                            value={city}
+                            onChange={selectCity}
+                            onSearch={searchCities}
+                            error={errors.city_ref}
                         />
 
-                        <FormField
-                            label={t("checkout.street_label")}
-                            placeholder={t("checkout.street_placeholder")}
-                            value={data.street}
-                            onChange={(value) => setData("street", value)}
-                            error={errors.street}
-                        />
-
-                        <FormField
-                            label={t("checkout.building_label")}
-                            placeholder={t("checkout.building_placeholder")}
-                            value={data.building}
-                            onChange={(value) => setData("building", value)}
-                            error={errors.building}
-                        />
-
-                        <FormField
-                            label={t("checkout.apartment_label")}
-                            placeholder={t("checkout.apartment_placeholder")}
-                            value={data.apartment}
-                            onChange={(value) => setData("apartment", value)}
-                            error={errors.apartment}
+                        <Combobox
+                            label="Відділення"
+                            key={city?.value}
+                            placeholder="Оберіть відділення"
+                            items={warehouses}
+                            value={warehouse}
+                            onChange={selectWarehouse}
+                            onSearch={searchWarehouses}
+                            disabled={!city}
+                            error={errors.warehouse_ref}
                         />
                     </div>
                 )}

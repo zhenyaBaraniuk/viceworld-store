@@ -37,7 +37,7 @@ class LiqPayProvider implements PaymentProviderInterface
             'order_id' => $payment->id,
             'version' => '3',
             'server_url' => config('services.liqpay.webhook_url'),
-            'result_url' => route('success-order'),
+            'result_url' => route('success-order', ['order' => $payment->order]),
         ]);
 
         return $data['url'].'?'.http_build_query([

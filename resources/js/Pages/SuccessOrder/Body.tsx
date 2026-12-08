@@ -1,7 +1,14 @@
 import "../../../css/front/pages/success-order/body.css";
 import { useTranslation } from "@/hooks/useTranslation";
+import { SuccessOrderProps } from "@/types/pages/success-order";
+import { Link } from "@inertiajs/react";
 
-export default function Body() {
+export default function Body({
+    number,
+    delivery_method,
+    city,
+    warehouse,
+}: SuccessOrderProps) {
     const { t } = useTranslation();
 
     return (
@@ -29,7 +36,7 @@ export default function Body() {
 
                 <div className="success__number border-y-2 border-on-surface">
                     <p className="success__number-id font-headline text-on-surface">
-                        {t("success.order_id_prefix")} VW-2024-81
+                        {t("success.order_id_prefix")} {number}
                     </p>
                 </div>
 
@@ -54,23 +61,29 @@ export default function Body() {
                         </h3>
 
                         <p className="success__delivery-data font-headline text-on-surface leading-tight">
-                            {t("success.shipping_address_line1")}
-                            <br />
-                            {t("success.shipping_address_line2")}
+                            {delivery_method === "nova_post" ? (
+                                <>
+                                    {city}
+                                    <br />
+                                    {warehouse}
+                                </>
+                            ) : (
+                                t("checkout.pickup_address")
+                            )}
                         </p>
                     </div>
                 </div>
 
                 <div className="success__buttons">
-                    <a
+                    <Link
                         className="success__buttons-shop bg-on-surface text-white font-headline hover:bg-primary-container transition-colors duration-150"
-                        href="#"
+                        href={route("home")}
                     >
                         {t("success.shop_again")}
                         <span className="material-symbols-outlined text-sm">
                             north_east
                         </span>
-                    </a>
+                    </Link>
 
                     <a
                         className="success__buttons-track border-2 bg-transparent border-on-surface text-on-surface font-headline hover:bg-on-surface hover:text-white transition-colors duration-150"

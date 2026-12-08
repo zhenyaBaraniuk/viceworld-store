@@ -2,10 +2,14 @@
 
 namespace Tests\Feature\Localization;
 
+use App\Enums\Order\DeliveryMethod;
+use App\Enums\Order\OrderStatus;
 use App\Models\Category;
 use App\Models\Media;
+use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class PurchaseJourneyLocalizationTest extends TestCase
@@ -16,6 +20,16 @@ class PurchaseJourneyLocalizationTest extends TestCase
     {
         $category = Category::factory()->create();
         $this->attachMainImage($category);
+
+        $order = Order::query()->create([
+            'cart_id' => (string) Str::ulid(),
+            'status' => OrderStatus::PENDING,
+            'total_amount' => 100,
+            'shipping_address' => ['address' => 'Kyiv, Baseina 12'],
+            'delivery_method' => DeliveryMethod::PICKUP,
+            'email' => 'test@example.com',
+            'phone' => '+380501234567',
+        ]);
 
         $product = Product::factory()->create(['category_id' => $category->id]);
         $product->translate('en')->fill(['description' => ['type' => 'doc', 'content' => []]])->save();
@@ -30,7 +44,7 @@ class PurchaseJourneyLocalizationTest extends TestCase
             $this->get("/en/product/{$slug}"),
             $this->get('/en/search'),
             $this->get('/en/checkout'),
-            $this->get('/en/success-order'),
+            $this->get("/en/success-order/{$order->id}"),
         ];
 
         foreach ($responses as $response) {
