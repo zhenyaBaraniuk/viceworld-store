@@ -34,7 +34,7 @@ class MonobankProvider implements PaymentProviderInterface
             [
                 'amount' => (int) ($payment->amount * 100),
                 'ccy' => $this->ccyCode($payment->currency),
-                'redirectUrl' => route('success-order'),
+                'redirectUrl' => route('success-order', ['order' => $payment->order]),
                 'webHookUrl' => $this->webhookUrl,
                 'merchantPaymInfo' => [
                     'reference' => $payment->id,

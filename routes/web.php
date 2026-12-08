@@ -12,6 +12,7 @@ use App\Http\Controllers\NovaPostController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\SuccessOrderController;
 use App\Http\Middleware\Front\SetLocale;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -28,7 +29,7 @@ Route::prefix('{locale}')
         Route::get('/search', SearchController::class)->name('search');
         Route::get('/checkout', [OrderController::class, 'index'])->name('checkout.index');
         Route::post('/checkout', [OrderController::class, 'store'])->name('checkout.store');
-        Route::get('/success-order', fn () => Inertia::render('SuccessOrder/index'))->name('success-order');
+        Route::get('/success-order/{order}', SuccessOrderController::class)->name('success-order');
 
         Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
         Route::delete('/cart', [CartController::class, 'destroy'])->name('cart.destroy');
