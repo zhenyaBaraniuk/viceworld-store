@@ -30,7 +30,7 @@ class AdminPanelProvider extends PanelProvider
             ->viteTheme([
                 'resources/css/filament/admin/theme.css',
                 'resources/js/Filament/admin.js',
-            ])
+            ], 'build-admin')
             ->login()
             ->colors([
                 'primary' => Color::Amber,
