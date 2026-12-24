@@ -5,7 +5,11 @@ import { defineConfig } from "vite";
 export default defineConfig({
     plugins: [
         laravel({
-            input: ["resources/css/filament/admin/theme.css"],
+            input: [
+                "resources/css/filament/admin/theme.css",
+                "resources/js/Filament/admin.js",
+            ],
+            buildDirectory: "build-admin",
             refresh: true,
         }),
         tailwindcss(),
