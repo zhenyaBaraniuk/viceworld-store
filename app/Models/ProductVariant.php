@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
     'product_id',
@@ -23,6 +24,7 @@ class ProductVariant extends Model
 {
     use HasFactory;
     use HasUlids;
+    use SoftDeletes;
 
     protected function casts(): array
     {
