@@ -20,3 +20,4 @@ dist
 
 /.playwright-mcp
 /.claude
+/.mcp.json
