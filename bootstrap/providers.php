@@ -1,8 +1,13 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\Filament\AdminPanelProvider;
+use App\Providers\NovaPostProvider;
+use App\Providers\PexelsServiceProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\Filament\AdminPanelProvider::class,
-    App\Providers\NovaPostProvider::class,
-    App\Providers\PexelsServiceProvider::class,
+    AppServiceProvider::class,
+    AdminPanelProvider::class,
+    NovaPostProvider::class,
+    PexelsServiceProvider::class,
 ];

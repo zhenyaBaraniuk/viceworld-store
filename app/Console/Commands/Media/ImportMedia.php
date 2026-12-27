@@ -4,15 +4,15 @@ namespace App\Console\Commands\Media;
 
 use App\Models\Product;
 use App\Services\Pexels\PexelsService;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Sleep;
 
+#[Description('Command for import photos and videos from Pexels')]
+#[Signature('products:import-media')]
 class ImportMedia extends Command
 {
-    protected $signature = 'products:import-media';
-
-    protected $description = 'Command for import photos and videos from Pexels';
-
     public function handle(PexelsService $pexelsService): int
     {
         $products = Product::query()->active()

@@ -1,0 +1,27 @@
+{
+    "agents": [
+        "claude_code"
+    ],
+    "cloud": false,
+    "guidelines": true,
+    "mcp": true,
+    "nightwatch": false,
+    "packages": [
+        "filament/filament",
+        "spatie/laravel-permission",
+        "spatie/laravel-medialibrary",
+        "spatie/laravel-data"
+    ],
+    "sail": false,
+    "skills": [
+        "infer-conventions",
+        "laravel-best-practices",
+        "testing-best-practices",
+        "inertia-react-development",
+        "tailwindcss-development",
+        "filament-development",
+        "laravel-data-development",
+        "medialibrary-development",
+        "laravel-permission-development"
+    ]
+}

@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-By8HlURe.js";import{n as t,t as n}from"./Footer-VtzFvR5p.js";import r from"./Body-CyVp-Yav.js";var i=e();function a(e){return(0,i.jsxs)(i.Fragment,{children:[(0,i.jsx)(t,{}),(0,i.jsx)(`main`,{className:`min-h-screen flex flex-col items-center`,children:(0,i.jsx)(r,{...e})}),(0,i.jsx)(n,{})]})}export{a as default};

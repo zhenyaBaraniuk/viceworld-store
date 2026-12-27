@@ -7,6 +7,7 @@ use App\Enums\GenderLine;
 use App\Filament\Trait\HasTranslateAttributes;
 use Astrotomic\Translatable\Contracts\Translatable as TranslatableContract;
 use Astrotomic\Translatable\Translatable;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -24,15 +25,14 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @method CategoryTranslation translateOrNew(?string $locale = null)
  * @method CategoryTranslation|null translate(?string $locale = null, bool $withFallback = false)
  */
+#[Fillable([
+    'parent_id',
+    'gender_line',
+    'is_active',
+])]
 class Category extends Model implements HasMedia, MediaFileInterface, TranslatableContract
 {
     use HasFactory, HasTranslateAttributes, HasUlids, InteractsWithMedia, Translatable;
-
-    protected $fillable = [
-        'parent_id',
-        'gender_line',
-        'is_active',
-    ];
 
     public array $translatedAttributes = [
         'name',

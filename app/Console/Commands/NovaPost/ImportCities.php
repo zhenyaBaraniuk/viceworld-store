@@ -4,15 +4,15 @@ namespace App\Console\Commands\NovaPost;
 
 use App\Models\NpCity;
 use App\Services\NovaPost\NovaPostService;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Arr;
 
+#[Description('Command to import cities from api data')]
+#[Signature('np:sync-cities')]
 class ImportCities extends Command
 {
-    protected $signature = 'np:sync-cities';
-
-    protected $description = 'Command to import cities from api data';
-
     private const int INACTIVE_AFTER_DAYS = 3;
 
     private const int PAGE_LIMIT = 500;

@@ -4,16 +4,16 @@ namespace App\Console\Commands;
 
 use App\Models\Role;
 use App\Models\User;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
 use function Laravel\Prompts\select;
 
+#[Description('Command assign role to user')]
+#[Signature('user:assign-role {email : user email}')]
 class AssignRoleToUser extends Command
 {
-    protected $signature = 'user:assign-role {email : user email}';
-
-    protected $description = 'Command assign role to user';
-
     public function handle(): int
     {
         $email = $this->argument('email');

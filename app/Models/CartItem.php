@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,15 +11,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $product_variant_id
  * @property int $quantity
  */
+#[Fillable([
+    'cart_id',
+    'product_variant_id',
+    'quantity',
+])]
 class CartItem extends Model
 {
     use HasUlids;
-
-    protected $fillable = [
-        'cart_id',
-        'product_variant_id',
-        'quantity',
-    ];
 
     /**
      * @return BelongsTo<Cart, $this>

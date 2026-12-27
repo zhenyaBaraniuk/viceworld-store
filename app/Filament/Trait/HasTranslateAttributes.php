@@ -2,7 +2,9 @@
 
 namespace App\Filament\Trait;
 
-/** @mixin \Astrotomic\Translatable\Translatable */
+use Astrotomic\Translatable\Translatable;
+
+/** @mixin Translatable */
 trait HasTranslateAttributes
 {
     public function translated(string $attribute): ?string

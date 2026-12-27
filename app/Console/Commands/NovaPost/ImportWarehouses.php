@@ -4,15 +4,15 @@ namespace App\Console\Commands\NovaPost;
 
 use App\Models\NpWarehouse;
 use App\Services\NovaPost\NovaPostService;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Arr;
 
+#[Description('Command to import warehouses from api data')]
+#[Signature('np:sync-warehouses')]
 class ImportWarehouses extends Command
 {
-    protected $signature = 'np:sync-warehouses';
-
-    protected $description = 'Command to import warehouses from api data';
-
     private const int PAGE_LIMIT = 400;
 
     public function handle(NovaPostService $service): int

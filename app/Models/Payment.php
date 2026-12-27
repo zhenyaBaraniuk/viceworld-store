@@ -6,6 +6,7 @@ use App\Enums\Currency;
 use App\Enums\Payment\PaymentProvider;
 use App\Enums\Payment\PaymentStatus;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -28,19 +29,18 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property-read Collection<PaymentWebhook> $paymentWebhooks
  * @property-read Collection<Transaction> $transactions
  */
+#[Fillable([
+    'external_id',
+    'provider',
+    'amount',
+    'currency',
+    'status',
+    'description',
+])]
 class Payment extends Model
 {
     use HasFactory;
     use HasUlids;
-
-    protected $fillable = [
-        'external_id',
-        'provider',
-        'amount',
-        'currency',
-        'status',
-        'description',
-    ];
 
     protected function casts(): array
     {
