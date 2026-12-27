@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Filament\Trait\HasTranslateAttributes;
 use Astrotomic\Translatable\Contracts\Translatable as TranslatableContract;
 use Astrotomic\Translatable\Translatable;
+use Illuminate\Database\Eloquent\Attributes\WithoutTimestamps;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -15,11 +16,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  * @method LabelTranslation translateOrNew(?string $locale = null)
  * @method LabelTranslation|null translate(?string $locale = null, bool $withFallback = false)
  */
+#[WithoutTimestamps]
 class Label extends Model implements TranslatableContract
 {
     use HasTranslateAttributes, HasUlids, Translatable;
-
-    public $timestamps = false;
 
     public array $translatedAttributes = [
         'name',

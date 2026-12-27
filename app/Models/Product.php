@@ -8,6 +8,7 @@ use App\Enums\Product\ProductStatus;
 use App\Filament\Trait\HasTranslateAttributes;
 use Astrotomic\Translatable\Contracts\Translatable as TranslatableContract;
 use Astrotomic\Translatable\Translatable;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
@@ -28,17 +29,16 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  *
  * @method ProductTranslation|null translate(?string $locale = null, bool $withFallback = false)
  */
+#[Fillable([
+    'category_id',
+    'price',
+    'status',
+    'gender_line',
+    'is_featured',
+])]
 class Product extends Model implements HasMedia, MediaFileInterface, TranslatableContract
 {
     use HasFactory, HasTranslateAttributes, HasUlids, InteractsWithMedia, Translatable;
-
-    protected $fillable = [
-        'category_id',
-        'price',
-        'status',
-        'gender_line',
-        'is_featured',
-    ];
 
     public array $translatedAttributes = [
         'name',

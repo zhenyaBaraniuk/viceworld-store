@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
@@ -12,10 +13,9 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media as BaseMedia;
  * @property-read string $formattedSize
  * @property-read Mediable $pivot
  */
+#[Unguarded]
 class Media extends BaseMedia
 {
-    protected $guarded = [];
-
     public function mediaFolder(): BelongsTo
     {
         return $this->belongsTo(MediaFolder::class);

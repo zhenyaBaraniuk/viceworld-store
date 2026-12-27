@@ -11,7 +11,7 @@ class PexelsServiceProvider extends ServiceProvider implements DeferrableProvide
 {
     public function register(): void
     {
-        $this->app->bind(function (Application $app): \App\Services\Pexels\PexelsClient {
+        $this->app->bind(function (Application $app): PexelsClient {
             return new PexelsClient(
                 config('services.pexels.key'),
             );
