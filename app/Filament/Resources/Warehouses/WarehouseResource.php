@@ -50,4 +50,9 @@ class WarehouseResource extends Resource
             'edit' => EditWarehouse::route('/{record}/edit'),
         ];
     }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('warehouses.navigation_label');
+    }
 }

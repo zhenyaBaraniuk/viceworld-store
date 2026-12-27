@@ -166,5 +166,8 @@
     "success.visual_alt": "Streetwear aesthetic",
     "labels.name": "Name",
     "labels.navigation_label": "Labels",
-    "labels.table_label": "Name"
+    "labels.table_label": "Name",
+    "warehouses.navigation_label": "Warehouses",
+    "product_variants.navigation_label": "Variants",
+    "products.navigation_label": "Products"
 }
