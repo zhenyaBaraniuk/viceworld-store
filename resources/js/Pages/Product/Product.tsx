@@ -25,7 +25,7 @@ export default function Product({product}: Props) {
         (variant) => variant.is_available,
     )
 
-    const selectedVariant = product.product_variants.find((variant) =>
+    const selectedVariant = availableVariants.find((variant) =>
         hasSize(variant, selectedSize),
     );
 
