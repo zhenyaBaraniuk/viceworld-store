@@ -14,6 +14,7 @@ class ProductService
                 'media',
                 'translations',
                 'category.translations',
+                'productVariants' => fn ($query) => $query->withAvailableStock(),
                 'productVariants.attributeValues.attribute',
                 'labels.translations',
             ])

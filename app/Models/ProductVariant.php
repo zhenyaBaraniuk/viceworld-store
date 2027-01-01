@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
@@ -56,5 +58,17 @@ class ProductVariant extends Model
     public function warehouseStocks(): HasMany
     {
         return $this->hasMany(WarehouseStock::class);
+    }
+
+    #[Scope]
+    public function withAvailableStock(Builder $query): void
+    {
+        $query->withSum([
+            'warehouseStocks as available_stock' => fn(Builder $query) => $query
+                ->whereHas('warehouse', fn(Builder $query) => $query->active())
+        ], 'quantity')
+            ->withCasts([
+                'available_stock' => 'integer'
+            ]);
     }
 }
