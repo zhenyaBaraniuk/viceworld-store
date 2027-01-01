@@ -51,6 +51,7 @@ class AdminPanelProvider extends PanelProvider
                 'Customers',
                 'Payments',
                 'File Manager',
+                'Inventory',
             ])
             ->middleware([
                 EncryptCookies::class,

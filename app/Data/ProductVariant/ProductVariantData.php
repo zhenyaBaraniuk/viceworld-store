@@ -11,7 +11,7 @@ class ProductVariantData extends Data
     public function __construct(
         public string $id,
         public ?string $price,
-        public bool $is_active,
+        public bool $is_available,
         /** @var AttributeValueData[] */
         public array $attribute_values,
     ) {}
@@ -21,7 +21,7 @@ class ProductVariantData extends Data
         return new self(
             id: $variant->id,
             price: $variant->price,
-            is_active: $variant->is_active,
+            is_available: $variant->is_active && $variant->available_stock > 0,
             attribute_values: $variant->attributeValues
                 ->map(fn ($attributeValue) => AttributeValueData::fromModel($attributeValue))
                 ->all(),

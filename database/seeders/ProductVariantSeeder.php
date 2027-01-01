@@ -31,7 +31,6 @@ class ProductVariantSeeder extends Seeder
                     $productVariant = ProductVariant::create([
                         'product_id' => $product->id,
                         'price' => $product->price,
-                        'stock' => rand(1, 25),
                         'sku' => Str::upper($product->translate('en')->slug.
                             '-'.$size->value.'-'.$color->value),
                         'is_active' => true,

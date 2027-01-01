@@ -166,5 +166,9 @@
     "success.visual_alt": "Естетика streetwear",
     "labels.name": "Назва",
     "labels.navigation_label": "Лейбли",
-    "labels.table_label": "Назва"
+    "labels.table_label": "Назва",
+    "warehouses.navigation_label": "Склади",
+    "product_variants.navigation_label": "Варіанти",
+    "products.navigation_label": "Продукти",
+    "product.out_of_stock": "Немає в наявності"
 }

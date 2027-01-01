@@ -21,7 +21,7 @@ class LabelResource extends Resource
 
     protected static string|null|UnitEnum $navigationGroup = 'Catalog';
 
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 5;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTag;
 

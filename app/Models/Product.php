@@ -8,8 +8,10 @@ use App\Enums\Product\ProductStatus;
 use App\Filament\Trait\HasTranslateAttributes;
 use Astrotomic\Translatable\Contracts\Translatable as TranslatableContract;
 use Astrotomic\Translatable\Translatable;
+use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -36,6 +38,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
     'gender_line',
     'is_featured',
 ])]
+#[UseFactory(ProductFactory::class)]
 class Product extends Model implements HasMedia, MediaFileInterface, TranslatableContract
 {
     use HasFactory, HasTranslateAttributes, HasUlids, InteractsWithMedia, Translatable;

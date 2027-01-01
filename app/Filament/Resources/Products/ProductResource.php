@@ -70,4 +70,9 @@ class ProductResource extends Resource
             'images' => ['multiple' => true, 'accept' => 'image/*'],
         ];
     }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('products.navigation_label');
+    }
 }
