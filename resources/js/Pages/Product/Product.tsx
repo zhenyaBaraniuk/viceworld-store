@@ -1,25 +1,35 @@
 import "../../../css/front/pages/product/product.css";
-import { ProductProps } from "@/types/pages/product";
+import {ProductProps} from "@/types/pages/product";
 import ProductGallery from "@/Pages/Product/ProductGallery";
 import RichText from "@/Components/RichText";
-import { useCartStore } from "@/store/useCartStore";
-import { useState } from "react";
+import {useCartStore} from "@/store/useCartStore";
+import {useState} from "react";
 import clsx from "clsx";
-import { useTranslation } from "@/hooks/useTranslation";
+import {useTranslation} from "@/hooks/useTranslation";
+import {ProductVariant} from "@/types/models/product-variant";
 
 type Props = Pick<ProductProps, "product">;
 
-export default function Product({ product }: Props) {
-    const { t } = useTranslation();
+export default function Product({product}: Props) {
+    const {t} = useTranslation();
     const [selectedSize, setSelectedSize] = useState<string | null>(null);
     const [showSizeError, setShowSizeError] = useState(false);
     const addItem = useCartStore((state) => state.addItem);
 
-    const selectedVariant = product.product_variants.find((variant) =>
+    const hasSize = (variant: ProductVariant, size: string | null) =>
         variant.attribute_values.some(
-            (attr) => attr.name === "Size" && attr.value === selectedSize,
-        ),
+            (attr) => attr.name === 'Size' && attr.value === size,
+        );
+
+    const availableVariants = product.product_variants.filter(
+        (variant) => variant.is_available,
+    )
+
+    const selectedVariant = product.product_variants.find((variant) =>
+        hasSize(variant, selectedSize),
     );
+
+    const isSoldOut = availableVariants.length === 0;
 
     const handleAddToCart = () => {
         if (!selectedVariant) {
@@ -89,26 +99,35 @@ export default function Product({ product }: Props) {
                         </div>
 
                         <div className="product-info__sizes">
-                            {productSize.map((size) => (
-                                <button
-                                    key={size.value}
-                                    onClick={() => {
-                                        setSelectedSize((prev) =>
-                                            prev === size.value
-                                                ? null
-                                                : size.value,
-                                        );
-                                        setShowSizeError(false);
-                                    }}
-                                    className={clsx(
-                                        "product-info__size-btn hover:bg-on-surface hover:text-white",
-                                        selectedSize === size.value &&
+                            {productSize.map((size) => {
+                                const isSizeAvailable = availableVariants.some((variant) =>
+                                    hasSize(variant, size.value)
+                                );
+
+                                return (
+                                    <button
+                                        key={size.value}
+                                        type={"button"}
+                                        disabled={!isSizeAvailable}
+                                        onClick={() => {
+                                            setSelectedSize((prev) =>
+                                                prev === size.value ? null : size.value,
+                                            );
+                                            setShowSizeError(false);
+                                        }}
+                                        className={clsx(
+                                            "product-info__size-btn ",
+                                            isSizeAvailable
+                                            ? "hover:bg-on-surface hover:text-white"
+                                                : "opacity-40 line-through cursor-not-allowed",
+                                            selectedSize === size.value &&
                                             "bg-primary text-white border-primary",
-                                    )}
-                                >
-                                    {size.value}
-                                </button>
-                            ))}
+                                        )}
+                                    >
+                                        {size.value}
+                                    </button>
+                                );
+                            })}
                         </div>
                         {showSizeError && (
                             <p className="text-xs text-error font-bold uppercase tracking-widest">
@@ -131,10 +150,14 @@ export default function Product({ product }: Props) {
 
                 <div className="space-y-4">
                     <button
-                        className="product-info__btn text-white active:scale-[0.98] hover:bg-primary"
+                        className={clsx(
+                            "product-info__btn text-white active:scale-[0.98]",
+                            isSoldOut ? "opacity-40 cursor-not-allowed" : "hover:bg-primary"
+                            )}
                         onClick={handleAddToCart}
+                        disabled={isSoldOut}
                     >
-                        {t("product.add_to_cart")}
+                        {t(isSoldOut ? "product.out_of_stock" : "product.add_to_cart")}
                     </button>
                 </div>
 
@@ -144,7 +167,7 @@ export default function Product({ product }: Props) {
                             {t("product.description_heading")}
                         </h3>
                         <div className="text-neutral-600 leading-relaxed font-body">
-                            <RichText content={product.description} />
+                            <RichText content={product.description}/>
                         </div>
                     </div>
 

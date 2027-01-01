@@ -169,5 +169,6 @@
     "labels.table_label": "Назва",
     "warehouses.navigation_label": "Склади",
     "product_variants.navigation_label": "Варіанти",
-    "products.navigation_label": "Продукти"
+    "products.navigation_label": "Продукти",
+    "product.out_of_stock": "Немає в наявності"
 }

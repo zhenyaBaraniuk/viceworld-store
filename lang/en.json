@@ -169,5 +169,6 @@
     "labels.table_label": "Name",
     "warehouses.navigation_label": "Warehouses",
     "product_variants.navigation_label": "Variants",
-    "products.navigation_label": "Products"
+    "products.navigation_label": "Products",
+    "product.out_of_stock": "Out of stock"
 }
